@@ -35,7 +35,8 @@ class ExecutiveDashboardController(http.Controller):
                     'orders_open': self._get_open_orders_kpi(company_id),
                 },
                 'charts': {
-                    'sales_evolution': self._get_sales_evolution(df, dt, company_id),
+                    'sales_evolution': dict(self._get_sales_evolution(df, dt, company_id),
+                                            currency=request.env.company.currency_id.symbol or ''),
                 },
             }
         except Exception as e:

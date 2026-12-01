@@ -57,6 +57,8 @@ export class ChartWidget extends Component {
     _rebuild(data, type) {
         if (!this.canvasRef.el || !data || !window.Chart) return;
         this._destroy();
+        // símbolo de la moneda de la empresa (lo manda el servidor); sin él, el número solo
+        this.cur = data.currency || '';
         const ctx    = this.canvasRef.el.getContext('2d');
         const config = (type === 'doughnut') ? this._donutConfig(data) : this._barLineConfig(data, type);
         this.chart   = new window.Chart(ctx, config);
@@ -94,9 +96,9 @@ export class ChartWidget extends Component {
                     color: '#64748b',
                     font:  { size: 11 },
                     callback: (v) =>
-                        v >= 1_000_000 ? `€${(v/1_000_000).toFixed(1)}M`
-                        : v >= 1_000  ? `€${(v/1_000).toFixed(0)}k`
-                        : `€${v}`,
+                        v >= 1_000_000 ? `${this.cur}${(v/1_000_000).toFixed(1)}M`
+                        : v >= 1_000  ? `${this.cur}${(v/1_000).toFixed(0)}k`
+                        : `${this.cur}${v}`,
                 },
             },
         };
@@ -163,7 +165,7 @@ export class ChartWidget extends Component {
                         padding:         10,
                         callbacks: {
                             label: (ctx) =>
-                                ` ${ctx.dataset.label}: €${Number(ctx.raw).toLocaleString('es-ES', {maximumFractionDigits: 0})}`,
+                                ` ${ctx.dataset.label}: ${this.cur}${Number(ctx.raw).toLocaleString('es-ES', {maximumFractionDigits: 0})}`,
                         },
                     },
                 },
@@ -208,7 +210,7 @@ export class ChartWidget extends Component {
                         bodyColor:       '#94a3b8',
                         callbacks: {
                             label: (ctx) =>
-                                ` ${ctx.label}: €${Number(ctx.raw).toLocaleString('es-ES', {maximumFractionDigits: 0})}`,
+                                ` ${ctx.label}: ${this.cur}${Number(ctx.raw).toLocaleString('es-ES', {maximumFractionDigits: 0})}`,
                         },
                     },
                 },
