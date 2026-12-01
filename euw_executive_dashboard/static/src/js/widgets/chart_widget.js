@@ -28,16 +28,16 @@ class ChartWidget extends Component {
         var isM = d.sales !== undefined && d.invoicing !== undefined, isL = type === "line";
         var ds = isM ? [
             {label:"Ventas",data:d.sales,backgroundColor:isL?"rgba(79,142,247,.12)":PALETTE.blue.bg,borderColor:PALETTE.blue.border,borderWidth:isL?2:0,borderRadius:6,fill:isL,tension:.35,pointRadius:isL?4:0},
-            {label:"Facturacion",data:d.invoicing,backgroundColor:isL?"rgba(34,197,94,.12)":PALETTE.green.bg,borderColor:PALETTE.green.border,borderWidth:isL?2:0,borderRadius:6,fill:isL,tension:.35,pointRadius:isL?4:0}
+            {label:"Facturación",data:d.invoicing,backgroundColor:isL?"rgba(34,197,94,.12)":PALETTE.green.bg,borderColor:PALETTE.green.border,borderWidth:isL?2:0,borderRadius:6,fill:isL,tension:.35,pointRadius:isL?4:0}
         ] : [{label:d.label||"Valor",data:d.values,backgroundColor:PALETTE.blue.bg,borderColor:PALETTE.blue.border,borderRadius:6}];
         return { type:isL?"line":"bar", data:{labels:d.labels,datasets:ds}, options:{responsive:true,maintainAspectRatio:false,animation:{duration:350},
-            plugins:{legend:{labels:{color:"#94a3b8",boxWidth:12,padding:16,font:{size:12}}},tooltip:{backgroundColor:"#1a2133",borderColor:"#2d3a52",borderWidth:1,titleColor:"#e2e8f0",bodyColor:"#94a3b8",padding:10,callbacks:{label:function(c){return" "+c.dataset.label+": €"+Number(c.raw).toLocaleString("es-ES",{maximumFractionDigits:0});}}}},
-            scales:{x:{grid:{color:"rgba(255,255,255,.04)"},ticks:{color:"#64748b",font:{size:11}}},y:{grid:{color:"rgba(255,255,255,.04)"},beginAtZero:true,ticks:{color:"#64748b",font:{size:11},callback:function(v){return v>=1000000?("€"+(v/1000000).toFixed(1)+"M"):v>=1000?("€"+(v/1000).toFixed(0)+"k"):("€"+v);}}}}}};
+            plugins:{legend:{labels:{color:"#94a3b8",boxWidth:12,padding:16,font:{size:12}}},tooltip:{backgroundColor:"#1a2133",borderColor:"#2d3a52",borderWidth:1,titleColor:"#e2e8f0",bodyColor:"#94a3b8",padding:10,callbacks:{label:function(c){return" "+c.dataset.label+": "+(d.currency||"")+Number(c.raw).toLocaleString("es-ES",{maximumFractionDigits:0});}}}},
+            scales:{x:{grid:{color:"rgba(255,255,255,.04)"},ticks:{color:"#64748b",font:{size:11}}},y:{grid:{color:"rgba(255,255,255,.04)"},beginAtZero:true,ticks:{color:"#64748b",font:{size:11},callback:function(v){return v>=1000000?((d.currency||"")+(v/1000000).toFixed(1)+"M"):v>=1000?((d.currency||"")+(v/1000).toFixed(0)+"k"):((d.currency||"")+v);}}}}}};
     }
     _donut(d) {
         return { type:"doughnut", data:{labels:d.labels,datasets:[{data:d.values,backgroundColor:DONUT_COLORS,borderWidth:2,borderColor:"#151c2c",hoverOffset:8}]},
             options:{responsive:true,maintainAspectRatio:false,cutout:"68%",animation:{duration:350},
-            plugins:{legend:{position:"bottom",labels:{color:"#64748b",boxWidth:10,padding:12,font:{size:11}}},tooltip:{backgroundColor:"#1a2133",borderColor:"#2d3a52",borderWidth:1,titleColor:"#e2e8f0",bodyColor:"#94a3b8",callbacks:{label:function(c){return" "+c.label+": €"+Number(c.raw).toLocaleString("es-ES",{maximumFractionDigits:0});}}}}}}
+            plugins:{legend:{position:"bottom",labels:{color:"#64748b",boxWidth:10,padding:12,font:{size:11}}},tooltip:{backgroundColor:"#1a2133",borderColor:"#2d3a52",borderWidth:1,titleColor:"#e2e8f0",bodyColor:"#94a3b8",callbacks:{label:function(c){return" "+c.label+": "+(d.currency||"")+Number(c.raw).toLocaleString("es-ES",{maximumFractionDigits:0});}}}}}}
     }
 }
 ChartWidget.template = "euw_executive_dashboard.ChartWidget";
